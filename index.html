@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<title>TRAE Fellow Event Proposal – Malang 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g:      #32EF8B;   /* exact TRAE green */
+  --g-dim:  #1EC86A;   /* darker green for hover/text */
+  --bg:     #0C0C0C;   /* near-black background */
+  --bg1:    #141414;   /* card background */
+  --bg2:    #1A1A1A;   /* elevated surface */
+  --bg3:    #222222;   /* border-adjacent */
+  --line:   #2A2A2A;   /* border / divider */
+  --line2:  #333333;   /* slightly lighter border */
+  --white:  #F0F0F0;   /* primary text */
+  --gray1:  #A0A0A0;   /* secondary text */
+  --gray2:  #666666;   /* muted text */
+  --white-pure: #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12,12,12,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 56px;
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--white-pure);
+  letter-spacing: -0.3px;
+}
+
+.topbar-logo .dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--g);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.topbar-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--gray2);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.btn-green {
+  background: var(--g);
+  color: #000;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: .2px;
+  transition: opacity .15s;
+}
+.btn-green:hover { opacity: .85; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 9px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line2);
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.btn-outline:hover { border-color: var(--g); color: var(--g); }
+
+/* ── HERO ── */
+.hero {
+  border-bottom: 1px solid var(--line);
+  padding: 80px 48px 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* dot grid */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #333 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: .6;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line2);
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--g);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--g);
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}
+
+.hero-title {
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2.5px;
+  color: var(--white-pure);
+  margin-bottom: 24px;
+}
+
+.hero-title .green { color: var(--g); }
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--gray1);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.stat {
+  padding: 18px 28px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white-pure);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-num .unit { color: var(--g); font-size: 18px; }
+
+.stat-lbl {
+  font-size: 11px;
+  color: var(--gray2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── LAYOUT ── */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 48px; }
+.section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+
+.sec-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--g);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.sec-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--white-pure);
+  margin-bottom: 8px;
+}
+
+.sec-sub {
+  font-size: 14px;
+  color: var(--gray1);
+  max-width: 520px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── CARD BASE ── */
+.card {
+  background: var(--bg1);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  transition: border-color .2s;
+}
+.card:hover { border-color: var(--line2); }
+
+.card-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.card-grid-3 .card { border: none; border-radius: 0; background: var(--bg1); }
+.card-grid-3 .card:hover { background: var(--bg2); }
+
+.card-grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.card-grid-2 .card { border: none; border-radius: 0; background: var(--bg1); }
+.card-grid-2 .card:hover { background: var(--bg2); }
+
+.card-icon {
+  font-size: 20px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white-pure);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--gray1);
+  line-height: 1.7;
+}
+
+/* ── OVERVIEW BIG NUMS ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1px;
+}
+
+.kpi {
+  background: var(--bg1);
+  padding: 28px 24px;
+}
+
+.kpi-n {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--g);
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -1px;
+}
+
+.kpi-lbl {
+  font-size: 12px;
+  color: var(--gray1);
+  font-weight: 400;
+}
+
+/* ── AUDIENCE CHART ── */
+.chart-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.chart-panel { background: var(--bg1); padding: 28px; }
+.chart-panel h4 { font-size: 13px; font-weight: 600; color: var(--white-pure); margin-bottom: 24px; letter-spacing: .3px; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; }
+
+/* donut */
+.donut-layout { display: flex; align-items: center; gap: 28px; }
+.donut-svg-wrap { flex-shrink: 0; }
+.legend { display: flex; flex-direction: column; gap: 14px; }
+.legend-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.legend-bar { width: 3px; min-height: 36px; border-radius: 2px; flex-shrink: 0; margin-top: 2px; }
+.legend-label { font-weight: 500; color: var(--white); font-size: 13px; }
+.legend-sub { font-size: 11px; color: var(--gray2); margin-top: 1px; }
+.legend-pct { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 15px; margin-left: auto; padding-left: 12px; }
+
+/* horizontal bar chart */
+.bar-list { display: flex; flex-direction: column; gap: 16px; }
+.bar-item {}
+.bar-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; }
+.bar-header span { color: var(--gray1); }
+.bar-header strong { color: var(--white); font-weight: 500; }
+.bar-track { background: var(--bg3); border-radius: 2px; height: 6px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; }
+
+/* ── INFLUENCER ── */
+.influencer {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 32px;
+  background: var(--bg1);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.inf-avatar {
+  width: 88px; height: 88px;
+  border-radius: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  flex-shrink: 0;
+}
+
+.inf-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--g);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.inf-name {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--white-pure);
+  margin-bottom: 8px;
+}
+
+.inf-desc {
+  font-size: 13px;
+  color: var(--gray1);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.tags-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.tag {
+  border: 1px solid var(--line2);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--gray1);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── RUNDOWN TABLE ── */
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rundown {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rundown thead tr {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+}
+
+.rundown thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray2);
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.rundown tbody tr {
+  border-bottom: 1px solid var(--line);
+  transition: background .1s;
+}
+.rundown tbody tr:last-child { border-bottom: none; }
+.rundown tbody tr:hover { background: var(--bg2); }
+
+.rundown td {
+  padding: 13px 16px;
+  vertical-align: top;
+  color: var(--white);
+}
+
+.rundown td.time {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--g);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid;
+  margin-bottom: 2px;
+}
+
+.b-talk    { color: #60A5FA; border-color: rgba(96,165,250,.3); background: rgba(96,165,250,.06); }
+.b-hands   { color: var(--g); border-color: rgba(50,239,139,.3); background: rgba(50,239,139,.06); }
+.b-break   { color: #FCD34D; border-color: rgba(252,211,77,.3); background: rgba(252,211,77,.06); }
+.b-network { color: #F87171; border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.06); }
+.b-open    { color: var(--gray1); border-color: var(--line2); background: transparent; }
+.b-demo    { color: #C084FC; border-color: rgba(192,132,252,.3); background: rgba(192,132,252,.06); }
+
+.rundown td.activity { font-weight: 500; color: var(--white-pure); font-size: 13px; }
+.rundown td.note { font-size: 12px; color: var(--gray2); }
+
+/* ── TIMELINE ── */
+.tl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.tl-col { display: flex; flex-direction: column; gap: 0; }
+.tl-item {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 32px;
+  position: relative;
+}
+
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.tl-circle {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--line2);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.tl-circle.active {
+  border-color: var(--g);
+  background: var(--bg);
+}
+
+.tl-circle.active::after {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--g);
+}
+
+.tl-line {
+  flex: 1;
+  width: 1px;
+  background: var(--line);
+  margin-top: 4px;
+}
+
+.tl-item:last-child .tl-line { display: none; }
+
+.tl-content { padding-top: 0; }
+.tl-week {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--g);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tl-title { font-size: 14px; font-weight: 600; color: var(--white-pure); margin-bottom: 4px; }
+.tl-desc { font-size: 12px; color: var(--gray2); line-height: 1.6; }
+
+/* ── GANTT ── */
+.gantt {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 32px;
+}
+
+.gantt-head {
+  display: grid;
+  grid-template-columns: 180px repeat(8,1fr);
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+}
+
+.gh-cell {
+  padding: 10px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--gray2);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.gh-cell:last-child { border-right: none; }
+.gh-cell:first-child { text-align: left; }
+
+.gantt-row {
+  display: grid;
+  grid-template-columns: 180px repeat(8,1fr);
+  border-bottom: 1px solid var(--line);
+  min-height: 40px;
+  align-items: center;
+}
+.gantt-row:last-child { border-bottom: none; }
+.gantt-row:hover { background: var(--bg2); }
+
+.gc-label {
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--gray1);
+  font-weight: 500;
+  border-right: 1px solid var(--line);
+}
+
+.gc-cell {
+  padding: 8px 6px;
+  border-right: 1px solid var(--line);
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.gc-cell:last-child { border-right: none; }
+
+.gc-bar {
+  height: 10px;
+  border-radius: 3px;
+  width: 100%;
+}
+
+/* ── BUDGET ── */
+.budget-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.budget-card { background: var(--bg1); }
+
+.budget-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg2);
+}
+
+.budget-head h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white-pure);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.budget-total-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--g);
+  font-weight: 600;
+}
+
+.budget-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.budget-item:last-child { border-bottom: none; }
+.budget-item span { color: var(--gray1); }
+.budget-item code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--gray2);
+}
+
+.budget-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: rgba(50,239,139,.04);
+  border-top: 1px solid rgba(50,239,139,.15);
+  font-size: 13px;
+}
+.budget-sub span { color: var(--gray1); font-weight: 500; }
+.budget-sub code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--g);
+  font-weight: 600;
+}
+
+/* grand total */
+.grand-total {
+  margin-top: 1px;
+  border: 1px solid var(--line);
+  border-top: 1px solid rgba(50,239,139,.3);
+  border-radius: 8px;
+  background: var(--bg1);
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gt-left span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--gray2);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.gt-left strong {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--white-pure);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.gt-right span {
+  font-size: 11px;
+  color: var(--gray2);
+  text-align: right;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.gt-right strong {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--g);
+}
+
+/* ── SUPPORT / KPI GRID ── */
+.support-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.support-card { background: var(--bg1); padding: 24px; transition: background .15s; }
+.support-card:hover { background: var(--bg2); }
+.support-icon { font-size: 22px; margin-bottom: 12px; display: block; }
+.support-card h4 { font-size: 14px; font-weight: 600; color: var(--white-pure); margin-bottom: 6px; }
+.support-card p { font-size: 12px; color: var(--gray1); line-height: 1.65; }
+
+/* ── OBJECTIVES ── */
+.obj-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.obj-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  transition: background .1s;
+}
+.obj-item:last-child { border-bottom: none; }
+.obj-item:hover { background: var(--bg2); }
+
+.obj-n {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--g);
+  min-width: 28px;
+  padding-top: 1px;
+}
+
+.obj-text h4 { font-size: 14px; font-weight: 600; color: var(--white-pure); margin-bottom: 3px; }
+.obj-text p { font-size: 13px; color: var(--gray1); line-height: 1.6; }
+
+/* ── FOOTER / CTA ── */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 64px 48px;
+  text-align: center;
+}
+
+.footer h2 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  color: var(--white-pure);
+  margin-bottom: 12px;
+}
+
+.footer h2 .green { color: var(--g); }
+
+.footer p {
+  font-size: 14px;
+  color: var(--gray1);
+  max-width: 480px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.social-proof-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.social-proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--gray1);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .6px;
+  transition: border-color .15s, color .15s, transform .15s;
+}
+
+.social-proof-link:hover {
+  border-color: var(--g);
+  color: var(--g);
+  transform: translateY(-1px);
+}
+
+.social-proof-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--gray2);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.contact-grid {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.contact-cell {
+  padding: 16px 28px;
+  border-right: 1px solid var(--line);
+  text-align: left;
+}
+.contact-cell:last-child { border-right: none; }
+
+.cc-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--gray2);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.cc-val {
+  font-size: 13px;
+  color: var(--white);
+  font-weight: 500;
+}
+
+.cc-val a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+
+.cc-val a:hover {
+  color: var(--g);
+  border-color: var(--g);
+}
+
+/* ── ABOUT ORGANIZER ── */
+.organizer-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.organizer-head {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.org-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--g); }
+.organizer-head span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gray2); letter-spacing: 1.5px; text-transform: uppercase; }
+
+.organizer-body {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1px;
+  background: var(--line);
+}
+.org-cell { background: var(--bg1); padding: 24px; transition: background .15s; }
+.org-cell:hover { background: var(--bg2); }
+.org-cell-icon { font-size: 20px; margin-bottom: 12px; display: block; }
+.org-cell h4 { font-size: 14px; font-weight: 600; color: var(--white-pure); margin-bottom: 6px; }
+.org-cell p { font-size: 12px; color: var(--gray1); line-height: 1.65; }
+
+/* ── METRIC GRID ── */
+.metric-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.metric-card { background: var(--bg1); padding: 24px; }
+.metric-card:hover { background: var(--bg2); }
+
+.metric-card h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray1);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.metric-list { display: flex; flex-direction: column; gap: 8px; }
+.metric-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--gray1);
+}
+.metric-row::before {
+  content: '→';
+  color: var(--g);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* responsive */
+@media (max-width: 700px) {
+  .topbar { padding: 0 20px; }
+  .hero { padding: 48px 20px; }
+  .wrap { padding: 0 20px; }
+  .kpi-row { grid-template-columns: repeat(2,1fr); }
+  .chart-2col, .tl, .budget-grid, .support-grid, .card-grid-2, .card-grid-3, .organizer-body, .metric-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; }
+  .influencer { grid-template-columns: 1fr; }
+  .contact-grid { flex-direction: column; }
+  .contact-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .social-proof-row { justify-content: center; }
+}
+  /* ── TRAE PROOF SECTION ── */
+  .trae-proof {
+    border: 1px solid rgba(50,239,139,.25);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .trae-proof-head {
+    background: rgba(50,239,139,.08);
+    border-bottom: 1px solid rgba(50,239,139,.2);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .trae-proof-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .trae-proof-head-left .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--g);
+    animation: blink 1.5s infinite;
+  }
+
+  .trae-proof-head-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--g);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .trae-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(50,239,139,.12);
+    border: 1px solid rgba(50,239,139,.3);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--g);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .trae-proof-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(50,239,139,.08);
+  }
+
+  .trae-proof-cell {
+    background: var(--bg1);
+    padding: 24px;
+  }
+
+  .trae-proof-cell:hover { background: var(--bg2); }
+
+  .tpc-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gray2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .tpc-content {
+    font-size: 14px;
+    color: var(--white);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .tpc-content strong { color: var(--g); font-weight: 600; }
+
+  /* editor mock */
+  .editor-mock {
+    background: #0A0A0A;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+  }
+
+  .editor-titlebar {
+    background: #1A1A1A;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .editor-dots { display: flex; gap: 6px; }
+  .editor-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .editor-filename {
+    font-size: 11px;
+    color: var(--gray2);
+    letter-spacing: .5px;
+    margin-left: 4px;
+  }
+
+  .editor-trae-tag {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--g);
+    letter-spacing: 1px;
+  }
+
+  .editor-body {
+    padding: 16px;
+    line-height: 1.8;
+  }
+
+  .el-ln { color: #333; margin-right: 16px; display: inline-block; width: 18px; text-align: right; user-select: none; }
+  .el-comment { color: #5a5a5a; }
+  .el-key { color: #60A5FA; }
+  .el-str { color: #32EF8B; }
+  .el-num { color: #FCD34D; }
+  .el-prop { color: #C084FC; }
+  .el-plain { color: #A0A0A0; }
+
+  .code-line { display: block; }
+  .code-line:hover { background: rgba(255,255,255,.025); border-radius: 3px; }
+
+  /* ai assist bubble */
+  .ai-assist {
+    background: rgba(50,239,139,.05);
+    border: 1px solid rgba(50,239,139,.15);
+    border-left: 3px solid var(--g);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--gray1);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .ai-assist-icon { color: var(--g); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .ai-assist-text { line-height: 1.6; }
+  .ai-assist-text strong { color: var(--g); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+
+  /* stat proof row */
+  .proof-stat-row {
+    display: flex;
+    gap: 1px;
+    background: rgba(50,239,139,.08);
+  }
+
+  .proof-stat {
+    flex: 1;
+    background: var(--bg1);
+    padding: 18px 20px;
+    text-align: center;
+  }
+
+  .proof-stat-n {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--g);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .proof-stat-lbl {
+    font-size: 11px;
+    color: var(--gray2);
+    letter-spacing: .5px;
+  }
+  /* ── TOAST NOTIFICATION ── */
+  #toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1A1A1A;
+    border: 1px solid var(--line2);
+    color: var(--white);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity .25s, transform .25s;
+    z-index: 99999;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(0,0,0,.6);
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  #toast .toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--g); flex-shrink: 0; }
+
+  /* ── CONFETTI CANVAS ── */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    pointer-events: none;
+  }
+
+  /* ── APPROVE MODAL ── */
+  #approve-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99997;
+    align-items: center;
+    justify-content: center;
+  }
+  #approve-modal.show { display: flex; }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+  }
+
+  .modal-box {
+    position: relative;
+    z-index: 1;
+    background: #141414;
+    border: 1px solid rgba(50,239,139,.35);
+    border-radius: 12px;
+    padding: 40px 36px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(50,239,139,.1), 0 24px 64px rgba(0,0,0,.7);
+    animation: popIn .35s cubic-bezier(.175,.885,.32,1.275);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(.8); opacity: 0; }
+    to   { transform: scale(1);  opacity: 1; }
+  }
+
+  .modal-icon { font-size: 52px; margin-bottom: 16px; display: block; }
+
+  .modal-box h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    color: var(--white-pure);
+    margin-bottom: 10px;
+  }
+
+  .modal-box h3 span { color: var(--g); }
+
+  .modal-box p {
+    font-size: 13px;
+    color: var(--gray1);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .modal-btn-primary {
+    background: var(--g);
+    color: #000;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 11px 24px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+  .modal-btn-primary:hover { opacity: .85; }
+
+  .modal-btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 11px 24px;
+    border-radius: 7px;
+    border: 1px solid var(--line2);
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  .modal-btn-secondary:hover { border-color: var(--g); color: var(--g); }
+
+  .modal-email-preview {
+    background: #0A0A0A;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px;
+    text-align: left;
+    margin-bottom: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gray1);
+    line-height: 1.8;
+  }
+
+  .modal-email-preview .field { color: var(--gray2); }
+  .modal-email-preview .val { color: var(--g); }
+</style>
+
+<!-- html2pdf.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- Print styles for clean PDF output -->
+<style>
+@media print {
+  .topbar { display: none !important; }
+  body { background: #0C0C0C !important; }
+}
+
+/* PDF loading overlay */
+#pdf-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#pdf-overlay.show {
+  display: flex;
+}
+
+.pdf-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid #222;
+  border-top-color: #32EF8B;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pdf-msg {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: #32EF8B;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.pdf-sub {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  color: #666;
+  margin-top: -10px;
+}
+
+.pdf-progress {
+  width: 240px;
+  height: 3px;
+  background: #222;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.pdf-progress-bar {
+  height: 100%;
+  background: #32EF8B;
+  width: 0%;
+  border-radius: 2px;
+  transition: width .3s ease;
+}
+</style>
+</head>
+<body>
+
+
+<!-- Toast -->
+<div id="toast"><span class="toast-dot"></span><span id="toast-msg">Copied!</span></div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Approve Modal -->
+<div id="approve-modal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-box">
+    <span class="modal-icon">🎉</span>
+    <h3>Send <span>Approval</span> Email?</h3>
+    <p>This will open <strong style="color:var(--g)">Gmail in a new tab</strong> with a pre-filled message. You can <strong style="color:var(--white)">edit the text freely</strong> before hitting Send.</p>
+    <div class="modal-email-preview">
+      <div><span class="field">To: </span><span class="val">[email protected]</span></div>
+      <div><span class="field">Subject: </span><span class="val">✅ TRAE Fellow Proposal Approved — Malang 2026</span></div>
+      <div style="margin-top:6px;color:#666;">Dear Slamet, your proposal for the "Build Your<br>First AI App with TRAE" workshop in Malang<br>has been reviewed and approved...</div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-primary" onclick="sendApprovalEmail()">📧 Open Gmail & Edit</button>
+      <button class="modal-btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF loading overlay -->
+<div id="pdf-overlay">
+  <div class="pdf-spinner"></div>
+  <div class="pdf-msg">Generating PDF...</div>
+  <div class="pdf-sub">This may take a few seconds</div>
+  <div class="pdf-progress"><div class="pdf-progress-bar" id="pdf-bar"></div></div>
+</div>
+
+<!-- ══ TOPBAR ══ -->
+<nav class="topbar">
+  <div class="topbar-logo">
+    <span class="dot"></span>TRAE FELLOW
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-tag">Event Proposal · Malang 2026</span>
+    <button class="btn-green btn-pdf" onclick="downloadPDF()">⬇ Download PDF</button>
+  </div>
+</nav>
+
+<div id="pdf-content">
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>Workshop Proposal — TRAE Fellow Program
+    </div>
+
+    <h1 class="hero-title">
+      Build Your First<br><span class="green">AI App</span> with TRAE
+    </h1>
+
+    <p class="hero-sub">
+      A full-day hands-on workshop for beginner developers and students in Malang City — every participant ships a real, deployed AI-powered application.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-green" onclick="showApproveModal(this)">✓ Approve Proposal</button>
+      <button class="btn-outline" onclick="copyDiscord(this)">💬 Discord: slamsmart</button>
+    </div>
+    <div class="social-proof-row" aria-label="Public social profiles">
+      <span class="social-proof-label">Public Profiles</span>
+      <a class="social-proof-link" href="https://www.facebook.com/slamsmart.abdullah" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="social-proof-link" href="https://www.threads.com/@slamsmart" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a class="social-proof-link" href="https://github.com/slamsmart" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="social-proof-link" href="https://x.com/slamsmart" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50<span class="unit">–100</span></div>
+        <div class="stat-lbl">Participants</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1<span class="unit"> day</span></div>
+        <div class="stat-lbl">Duration</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7<span class="unit">+ hrs</span></div>
+        <div class="stat-lbl">Learning</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Q3<span class="unit">'26</span></div>
+        <div class="stat-lbl">Target</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">25<span class="unit">M</span></div>
+        <div class="stat-lbl">Budget IDR</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OVERVIEW ══ -->
+<div class="wrap">
+<section class="section">
+  <div class="sec-label">01 — Overview</div>
+  <h2 class="sec-title">About This Event</h2>
+  <p class="sec-sub">A community-powered one-day intensive where participants go from zero to a deployed AI-powered application — using TRAE as their primary development environment.</p>
+
+  <div class="kpi-row" style="margin-bottom:1px;">
+    <div class="kpi">
+      <div class="kpi-n">100</div>
+      <div class="kpi-lbl">Target participants</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n">1</div>
+      <div class="kpi-lbl">Full day</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n">3+</div>
+      <div class="kpi-lbl">Workshop tracks</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n">100%</div>
+      <div class="kpi-lbl">Ship an AI app</div>
+    </div>
+  </div>
+
+  <div class="card-grid-3" style="margin-top:1px;">
+    <div class="card">
+      <span class="card-icon">🚀</span>
+      <h3>Mission</h3>
+      <p>Empower local developers and students in Malang to build and ship their first real AI-powered application using TRAE's intelligent code editor.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌐</span>
+      <h3>Vision</h3>
+      <p>Establish Malang as a thriving AI developer hub in East Java — backed by TRAE's global community and ByteDance's innovation ecosystem.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📍</span>
+      <h3>Why Malang</h3>
+      <p>Home to 100K+ university students, an active tech community, and one of the fastest-growing startup ecosystems in East Java.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AUDIENCE ══ -->
+<section class="section">
+  <div class="sec-label">02 — Target Audience</div>
+  <h2 class="sec-title">Who Will Attend</h2>
+  <p class="sec-sub">A diverse mix of Malang's tech community — professional developers, campus students, and curious beginners.</p>
+
+  <div class="chart-2col">
+    <!-- Donut -->
+    <div class="chart-panel">
+      <h4>Participant Breakdown</h4>
+      <div class="donut-layout">
+        <div class="donut-svg-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <!-- 60% green -->
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#32EF8B" stroke-width="18"
+              stroke-dasharray="203.6 339.3" stroke-dashoffset="84.8" />
+            <!-- 30% blue -->
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#60A5FA" stroke-width="18"
+              stroke-dasharray="101.8 339.3" stroke-dashoffset="-118.8" />
+            <!-- 10% yellow -->
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#FCD34D" stroke-width="18"
+              stroke-dasharray="33.9 339.3" stroke-dashoffset="-220.6" />
+            <!-- bg circle -->
+            <circle cx="70" cy="70" r="44" fill="#141414" />
+            <text x="70" y="66" text-anchor="middle" fill="#F0F0F0" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="600">100</text>
+            <text x="70" y="82" text-anchor="middle" fill="#666" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">TARGET</text>
+          </svg>
+        </div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-bar" style="background:#32EF8B;"></div>
+            <div>
+              <div class="legend-label">Community Developers</div>
+              <div class="legend-sub">60 participants</div>
+            </div>
+            <div class="legend-pct" style="color:#32EF8B;">60%</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-bar" style="background:#60A5FA;"></div>
+            <div>
+              <div class="legend-label">University Students</div>
+              <div class="legend-sub">30 participants</div>
+            </div>
+            <div class="legend-pct" style="color:#60A5FA;">30%</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-bar" style="background:#FCD34D;"></div>
+            <div>
+              <div class="legend-label">Beginners / Public</div>
+              <div class="legend-sub">10 participants</div>
+            </div>
+            <div class="legend-pct" style="color:#FCD34D;">10%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bar chart -->
+    <div class="chart-panel">
+      <h4>Source Channels</h4>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-header"><strong>Discord / Telegram Groups</strong><span>35%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:35%;background:#32EF8B;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><strong>University Campus</strong><span>25%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:25%;background:#60A5FA;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><strong>Instagram / TikTok</strong><span>20%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:20%;background:#FCD34D;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><strong>Influencer (Dony Kris)</strong><span>15%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:15%;background:#F87171;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-header"><strong>Partner Organizations</strong><span>5%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:5%;background:#666;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OBJECTIVES ══ -->
+<section class="section">
+  <div class="sec-label">03 — Objectives</div>
+  <h2 class="sec-title">What We Want to Achieve</h2>
+  <p class="sec-sub">Measurable goals aligned with TRAE's mission to grow the global AI developer community.</p>
+
+  <div class="obj-list">
+    <div class="obj-item">
+      <span class="obj-n">01</span>
+      <div class="obj-text">
+        <h4>Onboard 50–100 Active TRAE Users</h4>
+        <p>Each participant installs, configures, and uses TRAE to complete a real AI application by end of day — creating genuine product stickiness.</p>
+      </div>
+    </div>
+    <div class="obj-item">
+      <span class="obj-n">02</span>
+      <div class="obj-text">
+        <h4>Ship One Complete AI App Per Participant</h4>
+        <p>Workshop culminates with a live demo session — participants deploy a functional AI-powered app (chatbot, image tool, or API utility) to a public URL.</p>
+      </div>
+    </div>
+    <div class="obj-item">
+      <span class="obj-n">03</span>
+      <div class="obj-text">
+        <h4>Grow the Malang AI Developer Community</h4>
+        <p>Establish a Discord/WhatsApp group for ongoing peer learning, post-event mentorship, and future TRAE events across East Java.</p>
+      </div>
+    </div>
+    <div class="obj-item">
+      <span class="obj-n">04</span>
+      <div class="obj-text">
+        <h4>Generate Organic Social Content for TRAE</h4>
+        <p>Encourage participants to post completed apps with #TRAEMalang — generating authentic testimonials, reels, and LinkedIn posts from the region.</p>
+      </div>
+    </div>
+    <div class="obj-item">
+      <span class="obj-n">05</span>
+      <div class="obj-text">
+        <h4>Amplify via Influencer Partnership</h4>
+        <p>Leverage Dony Kris's reach to pre-promote and post-event coverage, expanding TRAE's brand visibility across Central & East Java.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INFLUENCER ══ -->
+<section class="section">
+  <div class="sec-label">04 — Influencer Partner</div>
+  <h2 class="sec-title">Community Amplification</h2>
+  <p class="sec-sub">Partnering with a prominent local figure to boost reach and credibility.</p>
+
+  <div class="influencer">
+    <div class="inf-avatar">🎤</div>
+    <div>
+      <div class="inf-tag">Special Guest & Promotion Partner</div>
+      <div class="inf-name">Dony Kris</div>
+      <div class="inf-desc">
+        Well-known public figure with strong influence across Malang, East Java, and the broader Indonesian youth and tech communities. Dony's involvement as guest speaker and social amplifier will significantly boost registrations and TRAE's brand exposure in the region.
+      </div>
+      <div class="tags-row">
+        <span class="tag">Community Reach</span>
+        <span class="tag">Social Amplifier</span>
+        <span class="tag">Guest Speaker</span>
+        <span class="tag">East Java Influence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RUNDOWN ══ -->
+<section class="section">
+  <div class="sec-label">05 — Schedule</div>
+  <h2 class="sec-title">Full Day Rundown</h2>
+  <p class="sec-sub">A structured one-day workshop — balancing talks, hands-on coding, and networking.</p>
+
+  <div class="table-wrap">
+    <table class="rundown">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Type</th>
+          <th>Activity</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="time">07:30–08:00</td>
+          <td><span class="badge b-open">Registration</span></td>
+          <td class="activity">Check-in & Welcome Kit</td>
+          <td class="note">Swag bag, lanyard, workbook, TRAE Pro token card</td>
+        </tr>
+        <tr>
+          <td class="time">08:00–08:30</td>
+          <td><span class="badge b-talk">Opening</span></td>
+          <td class="activity">Welcome Speech & Program Intro</td>
+          <td class="note">MC, TRAE Fellow host, agenda walkthrough</td>
+        </tr>
+        <tr>
+          <td class="time">08:30–09:00</td>
+          <td><span class="badge b-talk">Keynote</span></td>
+          <td class="activity">Talk by Dony Kris</td>
+          <td class="note">"Why Every Developer Needs AI Tools" — motivational opener</td>
+        </tr>
+        <tr>
+          <td class="time">09:00–09:30</td>
+          <td><span class="badge b-talk">Talk</span></td>
+          <td class="activity">Intro to TRAE IDE & AI Coding</td>
+          <td class="note">Live demo: code completion, AI chat, TRAE Pro features</td>
+        </tr>
+        <tr>
+          <td class="time">09:30–10:00</td>
+          <td><span class="badge b-hands">Workshop</span></td>
+          <td class="activity">Environment Setup</td>
+          <td class="note">Install TRAE, activate Pro token, clone starter template</td>
+        </tr>
+        <tr>
+          <td class="time">10:00–10:15</td>
+          <td><span class="badge b-break">Break</span></td>
+          <td class="activity">Coffee Break & Networking</td>
+          <td class="note">Light refreshments, open discussion</td>
+        </tr>
+        <tr>
+          <td class="time">10:15–12:00</td>
+          <td><span class="badge b-hands">Hands-On</span></td>
+          <td class="activity">Track A — Build an AI Chatbot App</td>
+          <td class="note">TRAE + OpenAI/Gemini API, guided by mentors → deployed chatbot URL</td>
+        </tr>
+        <tr>
+          <td class="time">10:15–12:00</td>
+          <td><span class="badge b-hands">Hands-On</span></td>
+          <td class="activity">Track B — Build an AI Image Analyzer</td>
+          <td class="note">TRAE + Vision API, for more technical participants → functional web app</td>
+        </tr>
+        <tr>
+          <td class="time">12:00–13:00</td>
+          <td><span class="badge b-break">Lunch</span></td>
+          <td class="activity">Lunch Break</td>
+          <td class="note">Catered meal, group discussion, photo session</td>
+        </tr>
+        <tr>
+          <td class="time">13:00–14:30</td>
+          <td><span class="badge b-hands">Hands-On</span></td>
+          <td class="activity">Continued Build + Mentor Support</td>
+          <td class="note">Mentors rotate; finish & polish apps, bug fixing</td>
+        </tr>
+        <tr>
+          <td class="time">14:30–15:30</td>
+          <td><span class="badge b-demo">Demo</span></td>
+          <td class="activity">"Ship It" — Live Demo Showcase</td>
+          <td class="note">5–8 volunteers demo deployed apps; audience votes best project</td>
+        </tr>
+        <tr>
+          <td class="time">15:30–15:45</td>
+          <td><span class="badge b-break">Break</span></td>
+          <td class="activity">Afternoon Break</td>
+          <td class="note">Snack & refreshments</td>
+        </tr>
+        <tr>
+          <td class="time">15:45–16:45</td>
+          <td><span class="badge b-network">Awards</span></td>
+          <td class="activity">Awards Ceremony & Prize Distribution</td>
+          <td class="note">Best App, Most Improved, Community Choice — extended TRAE Pro tokens</td>
+        </tr>
+        <tr>
+          <td class="time">16:45–17:30</td>
+          <td><span class="badge b-network">Closing</span></td>
+          <td class="activity">Community Build, Swag & Photo Session</td>
+          <td class="note">Group photo, Discord/WA onboarding, MC close</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══ TIMELINE ══ -->
+<section class="section">
+  <div class="sec-label">06 — Preparation</div>
+  <h2 class="sec-title">6-Week Roadmap</h2>
+  <p class="sec-sub">From proposal approval to event day.</p>
+
+  <div class="tl">
+    <div class="tl-col">
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-circle active"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 1</div>
+          <div class="tl-title">Proposal Submission</div>
+          <div class="tl-desc">Submit to TRAE Team via Discord & email. Align on budget, theme, and support requirements.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-circle"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 2</div>
+          <div class="tl-title">Approval & Confirmation</div>
+          <div class="tl-desc">Receive approval. Confirm venue, date, TRAE resource allocation (tokens, swag, funds).</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-circle"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 3</div>
+          <div class="tl-title">Promotion Launch</div>
+          <div class="tl-desc">Launch social campaign. Activate Dony Kris partnership. Open registration.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-col">
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-circle"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 4</div>
+          <div class="tl-title">Content & Curriculum Prep</div>
+          <div class="tl-desc">Finalize workshop curriculum, starter templates, presentation decks, brief mentors.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-circle"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 5</div>
+          <div class="tl-title">Final Confirmations</div>
+          <div class="tl-desc">Confirm headcount. Brief speakers. Print materials. Prepare swag bags. Venue check.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-circle"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 6 + Post</div>
+          <div class="tl-title">Event Day & Report</div>
+          <div class="tl-desc">Execute event. Collect feedback. Share docs. Submit activity report to TRAE within 7 days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gantt -->
+  <div class="gantt">
+    <div class="gantt-head">
+      <div class="gh-cell">Task</div>
+      <div class="gh-cell">W1</div>
+      <div class="gh-cell">W2</div>
+      <div class="gh-cell">W3</div>
+      <div class="gh-cell">W4</div>
+      <div class="gh-cell">W5</div>
+      <div class="gh-cell">W6</div>
+      <div class="gh-cell">Day</div>
+      <div class="gh-cell">Post</div>
+    </div>
+    <div class="gantt-row">
+      <div class="gc-label">📄 Proposal & Approval</div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#32EF8B;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#32EF8B;opacity:.35;"></div></div>
+      <div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gc-label">📣 Promotion & Reg</div>
+      <div class="gc-cell"></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#60A5FA;opacity:.35;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#60A5FA;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#60A5FA;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#60A5FA;opacity:.5;"></div></div>
+      <div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gc-label">📚 Content & Curriculum</div>
+      <div class="gc-cell"></div><div class="gc-cell"></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#FCD34D;opacity:.35;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#FCD34D;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#FCD34D;"></div></div>
+      <div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gc-label">🏛️ Venue & Logistics</div>
+      <div class="gc-cell"></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#F87171;opacity:.3;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#F87171;opacity:.5;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#F87171;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#F87171;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#F87171;opacity:.4;"></div></div>
+      <div class="gc-cell"></div><div class="gc-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gc-label">🎪 Event Execution</div>
+      <div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#C084FC;"></div></div>
+      <div class="gc-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gc-label">📊 Post-Event Report</div>
+      <div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div><div class="gc-cell"></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#666;opacity:.4;"></div></div>
+      <div class="gc-cell"><div class="gc-bar" style="background:#666;"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUDGET ══ -->
+<section class="section">
+  <div class="sec-label">07 — Budget</div>
+  <h2 class="sec-title">Financial Breakdown</h2>
+  <p class="sec-sub">Estimated for 100 participants. All items covered under TRAE event sponsorship.</p>
+
+  <div class="budget-grid">
+    <div class="budget-card">
+      <div class="budget-head"><h4>🏛️ Package Revenue Proposal</h4><span class="budget-total-tag">Rp 60.000.000</span></div>
+      <div class="budget-item"><span>Fullday package workshop at hotel</span><code>Rp 60.000.000</code></div>
+      <div class="budget-item"><span>1x buffet (prasmanan makan siang / malam)</span><code>Included</code></div>
+      <div class="budget-item"><span>1–2x coffee break (snack + kopi + teh)</span><code>Included</code></div>
+      <div class="budget-item"><span>Ruang meeting (4–10 jam)</span><code>Included</code></div>
+      <div class="budget-item"><span>LCD + screen + sound system</span><code>Included</code></div>
+      <div class="budget-item"><span>WiFi + air mineral + meeting kit</span><code>Included</code></div>
+      <div class="budget-sub"><span>Subtotal</span><code>Rp 60.000.000</code></div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-head"><h4>🎁 Swag & Print</h4><span class="budget-total-tag">Rp 5.500.000</span></div>
+      <div class="budget-item"><span>TRAE T-Shirt (100 pcs)</span><code>Rp 3.000.000</code></div>
+      <div class="budget-item"><span>Sticker, Lanyard, Totebag</span><code>Rp 1.000.000</code></div>
+      <div class="budget-item"><span>Printed Workbook (100 pcs)</span><code>Rp 1.000.000</code></div>
+      <div class="budget-item"><span>Event Banner & Signage</span><code>Rp 500.000</code></div>
+      <div class="budget-sub"><span>Subtotal</span><code>Rp 5.500.000</code></div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-head"><h4>📢 Marketing & Ops</h4><span class="budget-total-tag">Rp 4.750.000</span></div>
+      <div class="budget-item"><span>Social Media Paid Ads</span><code>Rp 1.500.000</code></div>
+      <div class="budget-item"><span>Event Photography / Video</span><code>Rp 1.500.000</code></div>
+      <div class="budget-item"><span>MC & Volunteer Honorarium</span><code>Rp 1.000.000</code></div>
+      <div class="budget-item"><span>Transportation & Misc</span><code>Rp 750.000</code></div>
+      <div class="budget-sub"><span>Subtotal</span><code>Rp 4.750.000</code></div>
+    </div>
+  </div>
+
+  <div class="grand-total">
+    <div class="gt-left">
+      <span>Total Estimated Budget</span>
+      <strong>Rp 76.250.000</strong>
+    </div>
+    <div class="gt-right">
+      <span>Cost per participant (100 pax)</span>
+      <strong>Rp 762.500 / pax</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SUPPORT ══ -->
+<section class="section">
+  <div class="sec-label">08 — Support Requested</div>
+  <h2 class="sec-title">What We Need from TRAE</h2>
+  <p class="sec-sub">In line with the TRAE Fellow Program's commitments to local event organizers.</p>
+
+  <div class="support-grid">
+    <div class="support-card">
+      <span class="support-icon">💰</span>
+      <h4>Financial Sponsorship</h4>
+      <p>Full coverage of event costs including the hotel fullday workshop package, print materials, and marketing (~Rp 76,250,000).</p>
+    </div>
+    <div class="support-card">
+      <span class="support-icon">🔑</span>
+      <h4>TRAE Pro Tokens</h4>
+      <p>100+ TRAE Pro tokens for participants (event day + 30-day trial). Extended tokens for top 3 prize winners.</p>
+    </div>
+    <div class="support-card">
+      <span class="support-icon">👕</span>
+      <h4>Branded Merchandise</h4>
+      <p>TRAE-branded swag: T-shirts, stickers, tote bags, lanyards, and other merchandise for all attendees.</p>
+    </div>
+    <div class="support-card">
+      <span class="support-icon">📋</span>
+      <h4>Curriculum & Templates</h4>
+      <p>TRAE workshop starter templates, official presentation decks, and technical guides for a smooth hands-on experience.</p>
+    </div>
+    <div class="support-card">
+      <span class="support-icon">🏆</span>
+      <h4>Prizes & Awards</h4>
+      <p>Sponsored prizes for Best App, Community Choice, Most Improved — TRAE Pro 1-year subscription or cash equivalent.</p>
+    </div>
+    <div class="support-card">
+      <span class="support-icon">📣</span>
+      <h4>Co-Marketing</h4>
+      <p>Repost and amplify event announcement on official TRAE social channels to boost registrations and brand visibility.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ METRICS ══ -->
+<section class="section">
+  <div class="sec-label">09 — Success Metrics</div>
+  <h2 class="sec-title">How We Measure Success</h2>
+  <p class="sec-sub">KPIs tracked and reported to the TRAE team post-event.</p>
+
+  <div class="metric-grid">
+    <div class="metric-card">
+      <h3>📊 Attendance & Engagement</h3>
+      <div class="metric-list">
+        <div class="metric-row">80%+ registration-to-attendance conversion</div>
+        <div class="metric-row">90%+ session completion rate</div>
+        <div class="metric-row">≥60 participants complete their AI app</div>
+        <div class="metric-row">NPS score ≥ 8.0/10 from post-event survey</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <h3>🚀 Product Adoption</h3>
+      <div class="metric-list">
+        <div class="metric-row">100% of participants install and activate TRAE</div>
+        <div class="metric-row">≥70 TRAE Pro tokens activated during event</div>
+        <div class="metric-row">≥40 participants active in TRAE within 7 days</div>
+        <div class="metric-row">≥50 deployed apps shared publicly</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <h3>📢 Social Media Reach</h3>
+      <div class="metric-list">
+        <div class="metric-row">≥200 posts with #TRAEMalang</div>
+        <div class="metric-row">≥50,000 total impressions from event coverage</div>
+        <div class="metric-row">Dony Kris post-event content IG/TikTok</div>
+        <div class="metric-row">Event recap video published within 5 days</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <h3>🌐 Community Building</h3>
+      <div class="metric-list">
+        <div class="metric-row">≥80 participants join community group</div>
+        <div class="metric-row">Plan for 2nd event within 3 months</div>
+        <div class="metric-row">≥5 volunteers trained as local mentors</div>
+        <div class="metric-row">Full post-event report submitted to TRAE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ORGANIZER ══ -->
+<section class="section">
+  <div class="sec-label">10 — About the Organizer</div>
+  <h2 class="sec-title">Why Trust This Team</h2>
+  <p class="sec-sub">A combination of technical expertise, community networks, and government-sector experience in East Java.</p>
+
+  <div class="organizer-card">
+    <div class="organizer-head">
+      <div class="org-dot"></div>
+      <span>Event Organizer Profile</span>
+    </div>
+    <div class="organizer-body">
+      <div class="org-cell">
+        <span class="org-cell-icon">🏛️</span>
+        <h4>Government & Public Sector</h4>
+        <p>Affiliated with Dinas Kelautan dan Perikanan Jawa Timur — strong track record managing structured programs and formal documentation at provincial level.</p>
+      </div>
+      <div class="org-cell">
+        <span class="org-cell-icon">💻</span>
+        <h4>Full-Stack Technical Background</h4>
+        <p>Active builder of web applications, government information systems, and AI-powered tools — familiar with practical needs of developer communities.</p>
+      </div>
+      <div class="org-cell">
+        <span class="org-cell-icon">🌐</span>
+        <h4>Local Community Network</h4>
+        <p>Well-connected across developer communities in Malang and Jember — with direct access to student groups, tech communities, and local influencers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══ TRAE PROOF ══ -->
+<div class="wrap">
+<section class="section">
+  <div class="sec-label">11 — Built with TRAE</div>
+  <h2 class="sec-title">This Proposal Was Made Using TRAE</h2>
+  <p class="sec-sub">Not just an event about TRAE — the organizer actively uses TRAE AI as their primary code editor. This document itself was built and refined with TRAE assistance.</p>
+
+  <div class="trae-proof">
+    <div class="trae-proof-head">
+      <div class="trae-proof-head-left">
+        <div class="dot"></div>
+        <span class="trae-proof-head-label">Verified TRAE User — Active Session</span>
+      </div>
+      <span class="trae-verified-badge">✓ Built with TRAE AI</span>
+    </div>
+
+    <!-- editor mock + explanation -->
+    <div class="trae-proof-body">
+      <div class="trae-proof-cell">
+        <div class="tpc-label">TRAE IDE — Live Editor Session</div>
+        <div class="editor-mock">
+          <div class="editor-titlebar">
+            <div class="editor-dots">
+              <div class="editor-dot" style="background:#FF5F57;"></div>
+              <div class="editor-dot" style="background:#FFBD2E;"></div>
+              <div class="editor-dot" style="background:#28C840;"></div>
+            </div>
+            <span class="editor-filename">proposal_malang_2026.html</span>
+            <span class="editor-trae-tag">⚡ TRAE AI</span>
+          </div>
+          <div class="editor-body">
+            <span class="code-line"><span class="el-ln">1</span><span class="el-comment">// Event Proposal — Slamet Abdullah</span></span>
+            <span class="code-line"><span class="el-ln">2</span><span class="el-comment">// Edited with TRAE AI Code Editor</span></span>
+            <span class="code-line"><span class="el-ln">3</span></span>
+            <span class="code-line"><span class="el-ln">4</span><span class="el-key">const </span><span class="el-prop">event</span><span class="el-plain"> = {</span></span>
+            <span class="code-line"><span class="el-ln">5</span><span class="el-plain">&nbsp;&nbsp;</span><span class="el-prop">name</span><span class="el-plain">: </span><span class="el-str">"Build Your First AI App with TRAE"</span><span class="el-plain">,</span></span>
+            <span class="code-line"><span class="el-ln">6</span><span class="el-plain">&nbsp;&nbsp;</span><span class="el-prop">location</span><span class="el-plain">: </span><span class="el-str">"Malang, East Java, Indonesia"</span><span class="el-plain">,</span></span>
+            <span class="code-line"><span class="el-ln">7</span><span class="el-plain">&nbsp;&nbsp;</span><span class="el-prop">target</span><span class="el-plain">: </span><span class="el-str">"Q3 2026"</span><span class="el-plain">,</span></span>
+            <span class="code-line"><span class="el-ln">8</span><span class="el-plain">&nbsp;&nbsp;</span><span class="el-prop">participants</span><span class="el-plain">: </span><span class="el-num">100</span><span class="el-plain">,</span></span>
+            <span class="code-line"><span class="el-ln">9</span><span class="el-plain">&nbsp;&nbsp;</span><span class="el-prop">editor</span><span class="el-plain">: </span><span class="el-str">"TRAE AI"</span><span class="el-plain">,</span></span>
+            <span class="code-line"><span class="el-ln">10</span><span class="el-plain">&nbsp;&nbsp;</span><span class="el-prop">organizer</span><span class="el-plain">: </span><span class="el-str">"Slamet Abdullah"</span></span>
+            <span class="code-line"><span class="el-ln">11</span><span class="el-plain">};</span></span>
+          </div>
+        </div>
+        <div class="ai-assist">
+          <span class="ai-assist-icon">◆</span>
+          <div class="ai-assist-text">
+            <strong>TRAE AI SUGGEST</strong><br>
+            Proposal structure looks great. Budget breakdown is clear and all KPI targets are measurable. Ready to present to the TRAE Fellow team.
+          </div>
+        </div>
+      </div>
+
+      <div class="trae-proof-cell">
+        <div class="tpc-label">Why This Matters</div>
+        <div class="tpc-content">
+          <p style="margin-bottom:14px;">
+            This proposal was written, structured, and refined directly inside <strong>TRAE AI Code Editor</strong> — demonstrating first-hand experience with the tool we intend to teach.
+          </p>
+          <p style="margin-bottom:14px;">
+            As the event organizer, I don't just <em>talk</em> about TRAE — I <strong>use it daily</strong> as my primary development environment for building web applications, government systems, and documentation tools.
+          </p>
+          <p>
+            Teaching TRAE to 100 developers in Malang is natural because I already live the workflow. Attendees will learn from someone who genuinely ships with <strong>TRAE</strong>, not just someone who read the docs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- proof stats -->
+    <div class="proof-stat-row">
+      <div class="proof-stat">
+        <div class="proof-stat-n">TRAE</div>
+        <div class="proof-stat-lbl">Primary code editor</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-n">HTML</div>
+        <div class="proof-stat-lbl">Proposal built as live web app</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-n">AI+</div>
+        <div class="proof-stat-lbl">AI-assisted refinement</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-n">100%</div>
+        <div class="proof-stat-lbl">Committed to TRAE ecosystem</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+
+<!-- ══ FOOTER CTA ══ -->
+<div class="footer">
+  <h2>Ready to Build<br><span class="green">Together?</span></h2>
+  <p>This proposal represents our full commitment to growing TRAE's developer community in Malang. We are ready to move forward immediately upon approval.</p>
+  <div class="cta-row">
+    <button class="btn-green btn-pdf" onclick="downloadPDF()">⬇ Download PDF</button>
+    <button class="btn-outline" onclick="copyDiscord(this)">💬 Add on Discord: slamsmart</button>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-cell">
+      <div class="cc-label">Host / Organizer</div>
+      <div class="cc-val">Slamet Abdullah</div>
+    </div>
+    <div class="contact-cell">
+      <div class="cc-label">Discord (Host)</div>
+      <div class="cc-val">slamsmart</div>
+    </div>
+    <div class="contact-cell">
+      <div class="cc-label">Public Profiles</div>
+      <div class="cc-val"><a href="https://github.com/slamsmart" target="_blank" rel="noopener noreferrer">github.com/slamsmart</a></div>
+    </div>
+    <div class="contact-cell">
+      <div class="cc-label">Email</div>
+      <div class="cc-val">[email protected]</div>
+    </div>
+    <div class="contact-cell">
+      <div class="cc-label">TRAE Contact</div>
+      <div class="cc-val">janice0214</div>
+    </div>
+    <div class="contact-cell">
+      <div class="cc-label">Social Verification</div>
+      <div class="cc-val"><a href="https://x.com/slamsmart" target="_blank" rel="noopener noreferrer">@slamsmart</a> / <a href="https://www.threads.com/@slamsmart" target="_blank" rel="noopener noreferrer">Threads</a> / <a href="https://www.facebook.com/slamsmart.abdullah" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+    </div>
+    <div class="contact-cell">
+      <div class="cc-label">Target Date</div>
+      <div class="cc-val">Q3 2026</div>
+    </div>
+    <div class="contact-cell">
+      <div class="cc-label">Location</div>
+      <div class="cc-val">Malang, East Java, Indonesia</div>
+    </div>
+  </div>
+</div>
+</div><!-- /pdf-content -->
+
+<script>
+function downloadPDF() {
+  const overlay = document.getElementById('pdf-overlay');
+  const bar = document.getElementById('pdf-bar');
+  overlay.classList.add('show');
+  let progress = 0;
+  const ticker = setInterval(() => {
+    progress = Math.min(progress + Math.random() * 8, 88);
+    bar.style.width = progress + '%';
+  }, 200);
+  const opt = {
+    margin: [8, 8, 8, 8],
+    filename: 'TRAE_Fellow_Proposal_Malang_2026.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#0C0C0C',
+      logging: false,
+      allowTaint: true
+    },
+    jsPDF: {
+      unit: 'mm',
+      format: 'a4',
+      orientation: 'portrait',
+      compress: true
+    },
+    pagebreak: {
+      mode: ['css', 'legacy'],
+      avoid: ['.card-grid-3', '.card-grid-2', '.kpi-row', '.obj-item', '.budget-card', '.metric-card', '.support-card', '.influencer', '.tl', 'tr']
+    }
+  };
+  html2pdf()
+    .set(opt)
+    .from(document.getElementById('pdf-content'))
+    .toPdf()
+    .get('pdf')
+    .then(function(pdf) {
+      const totalPages = pdf.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        pdf.setPage(i);
+        pdf.setFillColor(50, 239, 139);
+        pdf.rect(0, 0, 210, 1.5, 'F');
+        pdf.setFontSize(7);
+        pdf.setTextColor(100, 100, 100);
+        pdf.text('TRAE Fellow Program · Event Proposal · Malang 2026', 10, 292);
+        pdf.text('Page ' + i + ' of ' + totalPages, 195, 292, { align: 'right' });
+      }
+    })
+    .save()
+    .then(() => {
+      clearInterval(ticker);
+      bar.style.width = '100%';
+      setTimeout(() => {
+        overlay.classList.remove('show');
+        bar.style.width = '0%';
+      }, 600);
+    })
+    .catch(err => {
+      clearInterval(ticker);
+      overlay.classList.remove('show');
+      alert('PDF generation failed. Use browser Print → Save as PDF.');
+      console.error(err);
+    });
+}
+
+/* ── CONFETTI ── */
+function launchConfetti() {
+  var canvas = document.getElementById('confetti-canvas');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var COLORS = ['#32EF8B','#FFFFFF','#60A5FA','#FCD34D','#F87171','#C084FC'];
+  var pieces = [];
+  for (var i = 0; i < 180; i++) {
+    pieces.push({
+      x: canvas.width * 0.3 + Math.random() * canvas.width * 0.4,
+      y: canvas.height * 0.4 + Math.random() * 80,
+      w: 6 + Math.random() * 8,
+      h: 3 + Math.random() * 5,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      rot: Math.random() * 360,
+      vx: (Math.random() - 0.5) * 9,
+      vy: -(5 + Math.random() * 8),
+      vr: (Math.random() - 0.5) * 10,
+      opacity: 1,
+      circle: Math.random() > 0.4
+    });
+  }
+  var frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    pieces.forEach(function(p) {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.18;
+      if (p.y > canvas.height * 0.65) p.opacity -= 0.022;
+      if (p.opacity > 0) alive = true;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.fillStyle = p.color;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      if (p.circle) {
+        ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      }
+      ctx.restore();
+    });
+    if (frame++ < 220 && alive) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+/* ── TOAST ── */
+function showToast(msg, duration) {
+  duration = duration || 2800;
+  var t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, duration);
+}
+
+/* ── COPY DISCORD ── */
+function copyDiscord(btn) {
+  navigator.clipboard.writeText('slamsmart').then(function() {
+    var orig = btn.innerHTML;
+    btn.innerHTML = '\u2705 Copied: slamsmart';
+    btn.style.borderColor = '#32EF8B';
+    btn.style.color = '#32EF8B';
+    showToast('Discord "slamsmart" copied! Open Discord \u2192 Add Friend.');
+    setTimeout(function() {
+      btn.innerHTML = orig;
+      btn.style.borderColor = '';
+      btn.style.color = '';
+    }, 2500);
+  }).catch(function() {
+    showToast('Discord: slamsmart \u2014 copy manually');
+  });
+}
+
+/* ── APPROVE MODAL ── */
+function showApproveModal(btn) {
+  launchConfetti();
+  setTimeout(function() {
+    document.getElementById('approve-modal').classList.add('show');
+  }, 300);
+}
+
+function closeModal() {
+  document.getElementById('approve-modal').classList.remove('show');
+}
+
+function sendApprovalEmail() {
+  var to = '';
+  var subject = encodeURIComponent('\u2705 TRAE Fellow Proposal Approved \u2014 Build Your First AI App with TRAE, Malang 2026');
+  var body = encodeURIComponent(
+    'Dear Slamet Abdullah,\n\n' +
+    'We are pleased to inform you that your TRAE Fellow Event Proposal has been reviewed and APPROVED!\n\n' +
+    'Event   : Build Your First AI App with TRAE\n' +
+    'Location: Malang, East Java, Indonesia\n' +
+    'Date    : Q3 2026\n' +
+    'Capacity: 50\u2013100 participants\n\n' +
+    'Next Steps:\n' +
+    '1. Please confirm your preferred event date and venue\n' +
+    '2. Financial sponsorship and TRAE Pro tokens will be arranged\n' +
+    '3. Branded merchandise and workshop materials will be prepared\n' +
+    '4. Please add us on Discord to continue: slamsmart\n\n' +
+    'You are welcome to edit this message before sending.\n\n' +
+    'Looking forward to building with you!\n\n' +
+    'Best regards,\n' +
+    'TRAE Fellow Program Team\n' +
+    'ByteDance / TRAE'
+  );
+  var gmailURL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + subject + '&body=' + body;
+  window.open(gmailURL, '_blank');
+  closeModal();
+  setTimeout(function() {
+    showToast('\ud83d\udce7 Gmail opened in new tab \u2014 edit the message & send!', 3500);
+  }, 400);
+}
+
+window.addEventListener('resize', function() {
+  var c = document.getElementById('confetti-canvas');
+  if (c) { c.width = window.innerWidth; c.height = window.innerHeight; }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.btn-pdf').forEach(function(btn) {
+    btn.addEventListener('click', downloadPDF);
+  });
+});
+</script>
+</body>
+</html>
